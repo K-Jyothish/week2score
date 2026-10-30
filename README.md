@@ -111,21 +111,23 @@ GitHub Actions runs the test suite on every push (`.github/workflows/tests.yml`)
 
 ## Deploy on Render (public HTTPS URL)
 
-1. Sign in at https://render.com with your GitHub account.
-2. **New → Blueprint**, pick the repository. Render reads `render.yaml` and creates:
-   - a Python web service running `gunicorn wsgi:app`
-   - a PostgreSQL database, connected through `DATABASE_URL`
-   - a random `SECRET_KEY`
-3. Press **Apply**. The first build takes a few minutes. Your site is at
+1. Create a free PostgreSQL database at https://neon.tech (region close to your users, e.g.
+   AWS Asia Pacific (Singapore)) and copy its connection string (`postgresql://…?sslmode=require`,
+   connection pooling off). Neon's free databases do not expire.
+2. Sign in at https://render.com with your GitHub account (a private repository works; grant Render access to it).
+3. **New → Blueprint**, pick the repository. Render reads `render.yaml` and creates a Python web
+   service (Singapore region) running `gunicorn wsgi:app` with a random `SECRET_KEY`. It asks for
+   `DATABASE_URL`: paste the Neon connection string.
+4. Press **Apply**. The first build takes a few minutes. Your site is at
    `https://week2score-XXXX.onrender.com` (shown on the service page).
-4. Check `https://…onrender.com/healthz` returns `{"status": "ok"}`.
+5. Check `https://…onrender.com/healthz` returns `{"status": "ok"}`.
 
 Every `git push` to `main` redeploys automatically.
 
 ### Free plan limits to know about
 
 - A free web service sleeps after 15 minutes without visitors; the next visit takes about a minute to wake it.
-- **A free Render PostgreSQL database expires 30 days after creation** (with a 14-day grace period before deletion). For a site you want to keep, upgrade the database to a paid plan in Render, or point `DATABASE_URL` at another PostgreSQL provider.
+- The database is external (Neon) because a free Render PostgreSQL database expires 30 days after creation. Neon's free plan has a storage cap (check your Neon dashboard); figures and page previews are stored in the database, and expired uploads are deleted automatically after `UPLOAD_RETENTION_DAYS`.
 - Free web services have no persistent disk. That's fine: the app keeps everything (including figure images) in the database and only uses temporary files while reading an upload.
 
 ### Settings (environment variables)
@@ -148,7 +150,7 @@ All are optional except `SECRET_KEY` and `DATABASE_URL` in production. See `.env
 
 - **Cleanup** of expired uploads runs automatically (at most every 10 minutes while the site gets traffic). Run it manually with `flask --app wsgi cleanup`.
 - **Database schema**: tables are created automatically on start (`db.create_all()`). It adds new tables but does not change existing ones. If you later change a column, either reset the database (fine on the free plan) or add Flask-Migrate (`pip install Flask-Migrate`, `flask db init`, `flask db migrate`, `flask db upgrade`).
-- **Backups**: paid Render databases have daily backups; for free databases export with `pg_dump "$DATABASE_URL" > backup.sql`.
+- **Backups**: Neon keeps a short restore history; for your own copy export with `pg_dump "$DATABASE_URL" > backup.sql`.
 - **Logs**: Render service → Logs. Errors are logged without request bodies or answer data.
 - **Scaling**: rate limits and the background processing thread live in each worker process. On a single instance this is fine; for several instances, move rate limiting to Redis and processing to a job queue.
 - **Renaming the app**: change `APP_NAME` in `app/__init__.py` and the service name in `render.yaml`.

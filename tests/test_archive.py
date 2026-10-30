@@ -91,3 +91,19 @@ def test_nested_zip_not_opened(tmp_path):
 def test_other_file_types_rejected(tmp_path):
     with pytest.raises(UploadError, match="No PDF files"):
         run(tmp_path, [("virus.exe", b"MZ")])
+
+
+def test_symlinked_temp_dir_gives_clean_names(tmp_path):
+    """macOS: /var is a symlink to /private/var. Names must stay relative to the ZIP, not '../../private/...'."""
+    real = tmp_path / "real"
+    real.mkdir()
+    link = tmp_path / "link"
+    link.symlink_to(real, target_is_directory=True)
+    z = pf.make_zip([("My Course/A1.pdf", pf.nptel_style()), ("My Course/A2.pdf", pf.nptel_style())])
+    raw = real / "in0"
+    raw.write_bytes(z)
+    res = intake([("course.zip", str(raw))], str(link / "work"), Limits())
+    assert [p[0] for p in res.pdfs] == ["My Course/A1.pdf", "My Course/A2.pdf"]
+    from app.services.processing import tidy_title
+    assert tidy_title(["course.zip"], [None, None], [p[0] for p in res.pdfs]) == "My Course"
+    assert tidy_title(["course.zip"], [None, None], ["../x/A1.pdf", "../x/A2.pdf"]) == "course"

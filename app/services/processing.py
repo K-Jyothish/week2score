@@ -80,6 +80,9 @@ def tidy_title(names, courses, pdf_paths=()):
         if c:
             return c[:200]
     tops = {p.replace("\\", "/").split("/")[0] for p in pdf_paths if "/" in p.replace("\\", "/")}
+    tops.discard("")
+    tops.discard(".")
+    tops.discard("..")
     if len(tops) == 1 and len(pdf_paths) > 1:
         top = re.sub(r"[_]+", " ", tops.pop()).strip()
         if top:

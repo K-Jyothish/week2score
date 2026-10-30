@@ -136,7 +136,8 @@ def extract_zip(zip_path, dest, limits: Limits, result: IntakeResult, label: str
                 if os.path.exists(target):
                     os.remove(target)
                 continue
-            rel = os.path.relpath(target, dest)
+            # compare real paths on both sides: on macOS the temp dir (/var/...) is a symlink to /private/var/...
+            rel = os.path.relpath(target, os.path.realpath(dest))
             result.pdfs.append((rel, target))
             found += 1
         if found == 0 and not any(n for n, _ in result.skipped if n.lower().endswith(".pdf")):

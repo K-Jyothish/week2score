@@ -163,16 +163,18 @@
     if (it.feedback) body.push(feedbackBox(it));
 
     // actions
-    const left = [];
-    const right = [];
-    left.push(h("button.btn.btn-ghost", { type: "button", disabled: cur === 0, onclick: () => show(cur - 1) }, icon("left"), "Previous"));
+    // row 1: tools for this question; row 2: navigation (Previous left, Check/Next right)
+    const tools = [];
     if (!done()) {
-      left.push(h("button.btn.btn-ghost.btn-mark", { type: "button", "aria-pressed": String(it.marked), onclick: toggleMark },
+      tools.push(h("button.btn.btn-small.btn-ghost.btn-mark", { type: "button", "aria-pressed": String(it.marked), onclick: toggleMark },
         icon("flag"), it.marked ? "Marked for review" : "Mark for review"));
-      if (!locked && it.answered) left.push(h("button.btn.btn-quiet", { type: "button", onclick: clearAnswer }, "Clear answer"));
     }
-    left.push(h("button.btn.btn-quiet.btn-bm", { type: "button", "aria-pressed": String(it.bookmarked), onclick: toggleBookmark,
+    tools.push(h("button.btn.btn-small.btn-quiet.btn-bm", { type: "button", "aria-pressed": String(it.bookmarked), onclick: toggleBookmark,
       title: "Bookmarks stay after this session" }, icon("bookmark"), it.bookmarked ? "Bookmarked" : "Bookmark"));
+    if (!done() && !locked && it.answered) {
+      tools.push(h("button.btn.btn-small.btn-quiet", { type: "button", onclick: clearAnswer }, "Clear answer"));
+    }
+    const right = [];
     if (!isExam() && !it.checked && !done()) {
       right.push(h("button.btn", { type: "button", disabled: !it.answered, onclick: check }, icon("check"), "Check answer"));
     }
@@ -183,7 +185,10 @@
     } else {
       right.push(h("button.btn", { type: "button", onclick: toResults }, "See results"));
     }
-    body.push(h("div.q-actions", h("div.left", left), h("div.right", right)));
+    body.push(h("div.q-tools", tools));
+    body.push(h("div.q-actions",
+      h("div.left", h("button.btn.btn-ghost", { type: "button", disabled: cur === 0, onclick: () => show(cur - 1) }, icon("left"), "Previous")),
+      h("div.right", right)));
     fill(card, ...body);
     card.setAttribute("tabindex", "-1");
   }

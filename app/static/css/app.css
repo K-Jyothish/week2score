@@ -342,7 +342,10 @@ body.quiz-page .footer { display: none; }
 .feedback .exp { margin-top: 10px; white-space: pre-wrap; color: var(--ink); }
 .feedback .exp-label { font-weight: 700; font-size: var(--step--1); color: var(--ink-2); margin-top: 12px; }
 .q-figs { display: flex; flex-direction: column; gap: 12px; margin: 0 0 18px; }
-.q-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.q-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.q-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.q-actions .right { margin-left: auto; }
+#qcard:focus, #qcard:focus-visible { outline: none; }  /* focus moves here for screen readers; no ring around the whole card */
 .q-actions .left, .q-actions .right { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn-mark[aria-pressed="true"] { --bg: var(--mark); --fg: var(--mark-ink); --bd: #E7C440; }
 .btn-mark[aria-pressed="true"]:hover { --bg: #FFD633; color: var(--mark-ink); }

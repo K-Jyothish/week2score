@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Assignments – {{ app_name }}{% endblock %}
+{% block main %}
+<div class="wrap" id="dash" data-upload-id="{{ upload_id }}">
+  <div class="loading"><span class="spinner"></span> Loading…</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

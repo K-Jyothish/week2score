@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local data - never commit
+instance/
+*.db
+.env
+
+# Course material: solution PDFs are copyrighted, keep them out of the public repo
+samples/
+*.pdf
+*.zip
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

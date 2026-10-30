@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} – turn assignment PDFs into practice exams{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Upload your assignment PDFs. Turn them into practice exams.</h1>
+      <p class="lede">Learn by testing yourself. {{ app_name }} reads the questions, options and marked answers from your solution PDFs, then quizzes you with the answers hidden until you commit.</p>
+      <div class="btn-row">
+        <a class="btn btn-big" href="{{ url_for('views.upload') }}">Upload assignments</a>
+        <a class="btn btn-big btn-ghost" href="{{ url_for('views.library') }}">My uploads</a>
+      </div>
+      <p class="formats">Works with PDFs that have selectable text, one at a time, several together, or a ZIP of a whole course. Nothing to install.</p>
+    </div>
+    <div class="sheet demo-sheet" aria-label="Example answer sheet">
+      <div class="ds-head"><strong>Week 3 · practice</strong><span>8 of 10 answered</span></div>
+      {% set rows = [(1,'b','ok'),(2,'d','ok'),(3,'a','bad'),(4,'c','ok'),(5,'',''),(6,'b','ok')] %}
+      {% for n, pick, res in rows %}
+      <div class="ds-row{% if n == 5 %} flag{% endif %}">
+        <span class="qn">Q{{ n }}</span>
+        {% for l in 'abcd' %}<span class="bubble{% if l == pick %} filled{% endif %}">{{ l|upper }}</span>{% endfor %}
+        <span class="tick {{ res }}">{% if res == 'ok' %}correct{% elif res == 'bad' %}wrong{% elif n == 5 %}review{% endif %}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="how">
+      <li><h3>Upload</h3><p>Drop in your solution PDFs or a ZIP. Hidden system files and folders are ignored.</p></li>
+      <li><h3>Check what was found</h3><p>See every question with the answer we detected. Fix anything that looks off, or leave it out.</p></li>
+      <li><h3>Practise or sit an exam</h3><p>Options are reshuffled each attempt. Answers are checked on the server, never shown early.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Made for weekly assignments</h2>
+    <div class="features">
+      <div class="feature"><svg viewBox="0 0 24 24"><path d="M12 3l9 4-9 4-9-4 9-4zm-9 9l9 4 9-4M3 17l9 4 9-4"/></svg>
+        <div><h3>Reads how solutions are marked</h3><p>Red correct options, “Answer: B and D” lines, numeric answers with ranges, and green explanations.</p></div></div>
+      <div class="feature"><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        <div><h3>Fresh order every attempt</h3><p>Options shuffle per attempt but stay put while you move around. “All of the above” stays last.</p></div></div>
+      <div class="feature"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div><h3>Practice or timed exam</h3><p>Instant feedback with explanations, or a timed paper that only shows results when you submit.</p></div></div>
+      <div class="feature"><svg viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>
+        <div><h3>Mark, review, retry</h3><p>Flag tricky questions, then practise just the ones you got wrong or skipped.</p></div></div>
+      <div class="feature"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4V5zm0 11l5-5 4 4 3-3 4 4"/></svg>
+        <div><h3>Keeps figures and tables</h3><p>Diagrams and tables are cut from the PDF and shown with their question.</p></div></div>
+      <div class="feature"><svg viewBox="0 0 24 24"><path d="M6 11h12v10H6V11zm2 0V7a4 4 0 118 0v4"/></svg>
+        <div><h3>Private by default</h3><p>No account needed. Your uploads are only visible in your browser and are deleted automatically.</p></div></div>
+    </div>
+    <div class="sheet cta-band">
+      <h2>Have this week's solutions? Start practising.</h2>
+      <a class="btn btn-big" href="{{ url_for('views.upload') }}">Upload assignments</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

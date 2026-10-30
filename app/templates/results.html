@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Results – {{ app_name }}{% endblock %}
+{% block main %}
+<div class="wrap" id="results" data-quiz-id="{{ quiz_id }}">
+  <div class="loading"><span class="spinner"></span> Loading results…</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/results.js') }}"></script>{% endblock %}

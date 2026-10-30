@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Check questions – {{ app_name }}{% endblock %}
+{% block main %}
+<div class="wrap" id="review" data-upload-id="{{ upload_id }}">
+  <div class="loading"><span class="spinner"></span> Loading questions…</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/review.js') }}"></script>{% endblock %}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <meta name="description" content="Upload your assignment PDFs and turn them into practice exams.">
+  <link rel="icon" href="{{ url_for('static', filename='img/mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="{{ url_for('views.landing') }}">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="16" r="6" class="b-empty"/><circle cx="23" cy="16" r="6" class="b-fill"/></svg>
+        <span>{{ app_name }}</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" type="button">
+        <span class="sr">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav id="site-nav" class="nav">
+        <a href="{{ url_for('views.library') }}">My uploads</a>
+        <a href="{{ url_for('views.privacy') }}">Privacy</a>
+        <a class="btn btn-small" href="{{ url_for('views.upload') }}">Upload PDFs</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{% block main %}{% endblock %}</main>
+  {% block footer %}
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <p><strong>{{ app_name }}</strong> is an independent study tool. It is not affiliated with or endorsed by NPTEL, IIT or SWAYAM.</p>
+      <p>Only upload material you have the right to use. Your files stay private to your browser and are deleted automatically. <a href="{{ url_for('views.privacy') }}">How we handle uploads</a></p>
+    </div>
+  </footer>
+  {% endblock %}
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

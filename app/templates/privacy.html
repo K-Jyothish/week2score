@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Privacy and uploads – {{ app_name }}{% endblock %}
+{% block main %}
+<div class="narrow prose page-head">
+  <h1>Privacy and your uploads</h1>
+  <p>{{ app_name }} is an independent study tool. It is not run by, affiliated with or endorsed by NPTEL, the IITs or SWAYAM.</p>
+
+  <h2>What happens to a file you upload</h2>
+  <ul>
+    <li>Your PDFs (and the PDFs inside a ZIP) are saved to a private temporary folder, read, and then <strong>deleted as soon as reading finishes</strong>. The original files are never kept and can't be downloaded by anyone.</li>
+    <li>What we keep is what you need to practise: the question text, options, the answers we detected, explanations, small images of figures and tables, and low-resolution page images so you can compare questions with the original.</li>
+    <li>Uploaded files are only ever opened by the PDF reader. They are never run as programs.</li>
+  </ul>
+
+  <h2>Who can see it</h2>
+  <ul>
+    <li>There are no accounts. Your browser gets a random private ID stored in a secure cookie, and everything you upload or practise is linked to that ID only.</li>
+    <li>Other visitors can't see, list or open your uploads, questions or results.</li>
+    <li>If you clear your cookies or use another browser, you won't be able to get back to earlier uploads.</li>
+  </ul>
+
+  <h2>How long it is kept</h2>
+  <ul>
+    <li>Uploads, attempts and bookmarks are deleted automatically {{ config.UPLOAD_RETENTION_DAYS }} days after upload.</li>
+    <li>You can delete an upload and everything made from it at any time from its assignments page.</li>
+  </ul>
+
+  <h2>Your responsibility</h2>
+  <p>Only upload material you have the right to use, such as your own course materials for personal study. Don't upload other people's personal information.</p>
+
+  <h2>Cookies</h2>
+  <p>We use one essential cookie to keep your private ID and protect forms from misuse. There are no advertising or tracking cookies and no third-party scripts.</p>
+</div>
+{% endblock %}

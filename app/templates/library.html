@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My uploads – {{ app_name }}{% endblock %}
+{% block main %}
+<div class="wrap">
+  <div class="dash-head">
+    <div>
+      <h1>My uploads</h1>
+      <p class="muted">Uploads and attempts are saved in this browser only. Use the same browser to come back to them.</p>
+    </div>
+    <a class="btn" href="{{ url_for('views.upload') }}">Upload PDFs</a>
+  </div>
+  <div id="library"><div class="loading"><span class="spinner"></span> Loading…</div></div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/library.js') }}"></script>{% endblock %}

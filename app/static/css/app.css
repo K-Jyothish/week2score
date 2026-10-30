@@ -201,11 +201,12 @@ input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--pen); }
 /* =====================================================================
    Upload
    ===================================================================== */
-.drop { border: 2px dashed var(--rule-2); border-radius: var(--r-m); background: var(--sheet); padding: 44px 24px;
+.drop { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%;
+        border: 2px dashed var(--rule-2); border-radius: var(--r-m); background: var(--sheet); padding: 44px 24px;
         text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
 .drop:hover, .drop.over { border-color: var(--pen); background: var(--pen-wash); }
 .drop svg { width: 44px; height: 44px; stroke: var(--pen); fill: none; stroke-width: 1.6; margin-bottom: 8px; }
-.drop strong { display: block; font: 600 var(--step-2)/1.3 var(--serif); }
+.drop strong { display: block; font: 600 var(--step-2)/1.3 var(--serif); color: var(--ink); }
 .drop input { display: none; }
 .file-list { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 8px; }
 .file-list li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r-s); }

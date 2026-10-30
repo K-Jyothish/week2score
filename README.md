@@ -1,11 +1,11 @@
-# PracticeForge – PDF to practice exams
+# Week2Score – PDF to practice exams
 
-Upload assignment solution PDFs (or a ZIP of a whole course). PracticeForge reads the
+Upload assignment solution PDFs (or a ZIP of a whole course). Week2Score reads the
 questions, options, marked answers, explanations, figures and tables, lets you check and
 fix what it found, then gives you practice sessions and timed exams with the answers kept
 on the server until you commit.
 
-PracticeForge is an independent study tool. It is not affiliated with or endorsed by
+Week2Score is an independent study tool. It is not affiliated with or endorsed by
 NPTEL, the IITs or SWAYAM.
 
 ---
@@ -117,7 +117,7 @@ GitHub Actions runs the test suite on every push (`.github/workflows/tests.yml`)
    - a PostgreSQL database, connected through `DATABASE_URL`
    - a random `SECRET_KEY`
 3. Press **Apply**. The first build takes a few minutes. Your site is at
-   `https://practiceforge-XXXX.onrender.com` (shown on the service page).
+   `https://week2score-XXXX.onrender.com` (shown on the service page).
 4. Check `https://…onrender.com/healthz` returns `{"status": "ok"}`.
 
 Every `git push` to `main` redeploys automatically.

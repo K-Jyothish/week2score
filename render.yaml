@@ -2,7 +2,7 @@
 # Render -> New -> Blueprint -> pick this GitHub repo. See README "Deploy on Render".
 services:
   - type: web
-    name: practiceforge
+    name: week2score
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
@@ -16,7 +16,7 @@ services:
         generateValue: true
       - key: DATABASE_URL
         fromDatabase:
-          name: practiceforge-db
+          name: week2score-db
           property: connectionString
       - key: SESSION_COOKIE_SECURE
         value: "1"
@@ -32,7 +32,7 @@ services:
         value: "30"
 
 databases:
-  - name: practiceforge-db
+  - name: week2score-db
     plan: free
-    databaseName: practiceforge
-    user: practiceforge
+    databaseName: week2score
+    user: week2score

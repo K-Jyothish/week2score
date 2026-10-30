@@ -15,7 +15,7 @@ from .config import Config
 from .extensions import db
 from .security import ApiError, csrf_token, error_response, security_headers
 
-APP_NAME = "PracticeForge"
+APP_NAME = "Week2Score"
 
 _last_cleanup = {"t": 0.0}
 

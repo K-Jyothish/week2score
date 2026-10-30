@@ -14,8 +14,9 @@ from __future__ import annotations
 import secrets
 from datetime import datetime, timezone
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text, event
+from sqlalchemy import inspect as sa_inspect
+from sqlalchemy.orm import Mapped, Session, mapped_column, relationship
 
 from .extensions import db
 
@@ -205,3 +206,30 @@ class Bookmark(db.Model):
     question_id: Mapped[int] = mapped_column(ForeignKey("questions.id", ondelete="CASCADE"), index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
     __table_args__ = (db.UniqueConstraint("owner_id", "question_id", name="uq_bookmark"),)
+
+
+# --- NUL characters -----------------------------------------------------------
+# Some PDFs put NUL (0x00) characters in their text. SQLite stores them, but
+# PostgreSQL rejects any text or JSON containing one, which made a whole upload
+# fail in production. They are never meaningful, so strip them from every text
+# and JSON value just before it is written.
+
+def strip_nul(value):
+    if isinstance(value, str):
+        return value.replace("\x00", "") if "\x00" in value else value
+    if isinstance(value, list):
+        return [strip_nul(v) for v in value]
+    if isinstance(value, dict):
+        return {strip_nul(k): strip_nul(v) for k, v in value.items()}
+    return value
+
+
+@event.listens_for(Session, "before_flush")
+def _strip_nul_before_flush(session, flush_context, instances):
+    for obj in list(session.new) + list(session.dirty):
+        for attr in sa_inspect(obj).mapper.column_attrs:
+            value = getattr(obj, attr.key, None)
+            if isinstance(value, (str, list, dict)):
+                cleaned = strip_nul(value)
+                if cleaned != value:
+                    setattr(obj, attr.key, cleaned)
